@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欢迎回家！</title>
+    <style>
+        *{margin:0;padding:0;}
+        :root{
+            --ink:rgb(165, 136, 136);
+            --cream:rgb(120, 36, 36);
+            --red:red;
+        }
+        body{
+            background:var(--ink);
+            color:var(--cream);
+            font-family: "Microsoft YaHei";
+            line-height: 1.7;
+        }
+        .hero{
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 40px 0 5%;
+            background-image: url("hero.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+        .hero h1{
+            font-size: clamp(2.5rem,9vw,6rem);
+        }
+        .meta{
+            font-size:clamp(1rem,2vw,3rem);
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <p class="eyebrow">2026华晨宇火星演唱会</p>
+        <h1>火星乐园2.0<br>
+            欢迎回家！</h1>
+        <div class="meta">
+            <span>南京汤山音乐谷</span><br>
+            <span>9.25 —— 11.25</span><br>
+            <span>十三场</span>
+        </div>
+    </header>
+    //我还想写几个板块
+         
+</body>
+</html>
