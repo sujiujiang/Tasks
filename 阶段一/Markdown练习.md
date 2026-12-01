@@ -17,8 +17,7 @@ x<sup>上标</sup> x<sub>下标</sub>
 大代码
 ```
 [https://markdown.com.cn/cheat-sheet.html#%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95](https://example.com)
-![一张小花图片](<img width="1024" height="1820" alt="小花" src="https://github.com/user-attachments/assets/648ce88e-184b-480b-9217-9abf39f1bbfa" />
-)
+![一张小花图片](./huahua.jpg)
 
 | 列1 | 列2 | 列3 |
 | :------| :------: |------: |❓️
