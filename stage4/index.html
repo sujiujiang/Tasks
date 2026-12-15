@@ -1,0 +1,676 @@
+<html>  
+    <head>
+        <meta charset="UTF-8"><!--中文编码-->
+        <title>新思路旧网站复刻zhc</title><!--网页显示标题-->
+        <style>
+            *{margin:0;padding:0;}
+            .navigate {
+                position: fixed;    /* 固定顶端*/
+                top: 15px;
+                left: 20px;
+                right: 20px;
+                z-index: 100;   /*置于顶层*/
+                display: flex;  /*弹性布局*/
+                align-items: center;    /* 垂直居中 */
+                justify-content: center; 
+                background-color: #feb224; 
+                border-radius: 20px;    
+                padding: 14px 34px;
+            }                   
+            /*导航菜单*/
+            .nav-list {
+                list-style: none;
+                display: flex;
+                align-items: center;
+                width: 100%;
+                justify-content: space-around;  /* 平均分布 */
+            }
+            .nav-list a {
+                display: block;
+                color: #ffffff;
+                text-decoration: none;
+                font-size: 21px;
+                padding: 8px 18px;
+                border-radius: 999px;
+                transition: background-color 0.25s ease;    /*使悬停颜色平滑过渡 */
+            }
+            /*中间*/
+            .nav-list a[target="_blank"] {
+            color: #637676;
+            }
+            .nav-list a[target="_blank"]:hover {
+            color: #ffffff;
+            }
+            /*悬停颜色变深*/
+            .nav-list a:hover {
+                background-color: #F09500;
+            }
+            /*悬停二维码*/
+            .nav-in {
+                position: relative;   /* 给弹出的二维码当定位参照 */
+            }
+            .qr-pop {
+                position: absolute;
+                top: 58px;            /* 紧贴导航栏下方 */
+                left: -30px;   
+                width: 210px;
+                background: #ffffff;
+                border: 4px solid #FC8460; 
+                border-radius: 14px;
+                padding: 12px;
+                text-align: center;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+                /* 默认隐藏 */
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-8px);
+                transition: opacity 0.25s ease, transform 0.25s ease;
+                z-index: 200;
+            }
+            /* 顶部小三角 */
+            .qr-pop::before {
+                content: "";
+                position: absolute;
+                top: -12px;
+                left: 100px;
+                border-left: 10px solid transparent;
+                border-right: 10px solid transparent;
+                border-bottom: 12px solid #FC8460;
+            }
+            .qr-pop img {
+                width: 100%;
+                height: auto;
+                display: block;
+                border-radius: 8px;
+            }
+            .qr-pop p {
+                margin: 10px 0 2px;
+                font-size: 14px;
+                color: #333333;
+            }
+            /* 鼠标悬停在整个 li（含弹层）上时显示 */
+            .nav-in:hover .qr-pop {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+ 
+            /*首屏*/
+            .hero {
+                position: relative;     /*给中间大GEEK当参照物*/
+                width: 100%;
+                margin-top: 95px;        /*防止导航遮住首屏*/
+            }
+            .hero-bg {
+                width: 100%;     
+                height: auto;            /*自动调整比例*/
+            }
+            .geek-logo {
+                position: absolute;      /* 叠加在背景图上面 */
+                top: 11%;     
+                left: 50%;               /* 左边缘先放到正中间 */
+                transform: translateX(-50%); /* 再往左挪自身宽度的一半，实现真正水平居中 */
+                width: 34%;    
+                transition: transform 0.3s ease, filter 0.3s ease;
+            }
+            .geek-logo:hover {
+                transform: translateX(-50%) scale(1.08); 
+                filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+            }
+
+            /*introduction板块*/
+            .introduction {
+                position: relative;   /* 给 Transition 装饰当定位参照物 */
+                width: 100%;
+                padding: 60px 0 80px;
+                background-color: #ffffff;
+            }
+            .section-title {
+                position: relative;
+                text-align: center;
+                font-size: 52px;
+                font-weight: 800;
+                color: #00008B;        /* 视频里的深蓝色 */
+                margin-bottom: 70px;
+            }
+            /*装饰*/
+            .Transition {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                height: auto;
+                z-index: 1;
+                pointer-events: none;  /* 装饰不挡点击 */
+            }
+            /*卡片*/
+            .intro-card {
+                display: flex;
+                align-items: center;
+                width: 60%;
+                /* max-width: 1200px; */
+                margin: 0 auto 50px; 
+                background-color: #ffffff;
+                border: 3px solid #808080;
+                border-radius: 36px;
+                padding: 45px 55px;
+                box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+            }
+            .card-text {
+                flex: 1;   /* 文字占满剩余宽度 */
+                padding-right: 40px;
+            }
+            .card-text h3 {
+                font-size: 40px;
+                font-weight: 800;
+                margin-bottom: 22px;
+            }
+            .card-text p {
+                font-size: 19px;
+                line-height: 1.8;
+                color: #222222;
+                margin-bottom: 14px;
+            }
+            .card-quote {
+                font-size: 28px !important; /* 强制覆盖其他样式，防止被标题样式覆盖 */
+                font-weight: 700;
+                line-height: 1.5 !important;
+                margin-bottom: 22px !important;
+            }
+            .card-quote.mo { color: #6495ED; }  
+            .card-quote.pm { color: #EE82EE; }   
+            .card-quote.game { color: #41E0D1; } 
+            .card-quote.se { color: #f9a4cd; }  
+            .card-img {
+                flex: 0 0 34%;
+                text-align: center;
+                position: relative;  
+                z-index: 2;   
+            }
+            .card-img img {
+                width: 100%;
+                height: auto;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .card-img:hover img {
+                transform: scale(1.08) rotate(-2deg);
+                box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+            }
+
+            /*about Us板块*/
+            .about {
+                position: relative;
+                width: 60%;
+                max-width: 1200px;
+                margin: 60px auto 90px;
+                background-color: #fcf4d6;   /* 米黄底 */
+                border: 6px solid #808080;    /* 灰色大外框 */
+                border-radius: 45px;
+                padding: 50px 40px 190px;
+            }
+            .about .section-title {
+                color: #6c6b6b; 
+                font-size: 52px;
+                margin-bottom: 55px;
+            }
+            /*三张卡片*/
+            .about-cards {
+                display: flex;
+                justify-content: space-around;
+                gap: 30px;
+            }
+            .about-card {
+                flex: 1;
+                background-color: #fcf4d6;  /* 同色米黄底 */
+                border: 5px solid #800080;
+                border-radius: 30px;
+                padding: 35px 25px;
+                text-align: center;
+            }
+            .about-card img {
+                width: 110px;
+                height: auto;
+                margin-bottom: 18px;
+            }
+            .about-card p {
+                font-size: 17px;
+                line-height: 1.7;
+                text-align: left;
+            }
+            /*装饰*/
+            .about .d1 {            /* 左上：水平翻转 */
+                top: -22px;
+                left: -22px;
+                transform: scaleX(-1);
+                position: absolute;
+                width: 130px;
+                height: auto;
+                z-index: 3;
+            }
+            .about .d2 {            /* 右上：原图 */
+                top: -22px;
+                right: -22px;
+                position: absolute;
+                width: 130px;
+                height: auto;
+                z-index: 3;
+            }
+            .about .d3 {            /* 左下：旋转180度 */
+                bottom: -22px;
+                left: -22px;
+                transform: rotate(180deg);
+                position: absolute;
+                width: 130px;
+                height: auto;
+                z-index: 3;
+            }
+            .about .d4 {            /* 右下：垂直翻转 */
+                bottom: -22px;
+                right: -22px;
+                transform: scaleY(-1);
+                position: absolute;
+                width: 130px;
+                height: auto;
+                z-index: 3;
+            }
+            /* 右下角黄蝴蝶 */
+            .about .butterfly {
+                position: absolute;
+                right: 60px;
+                bottom: 30px;
+                width: 130px;
+                height: auto;
+                z-index: 2;
+            }
+
+            /*contact Us板块*/
+            .contact {
+                position: relative;
+                width: 60%;
+                margin: 60px auto 90px;
+                background-color: #ffffff;
+                border: 6px solid #0093ad; 
+                border-radius: 45px;
+                padding: 55px 60px 70px;
+            }
+            .contact .section-title {
+                position: relative;
+                z-index: 3;
+                color: #364c4c;     
+                font-size: 52px;
+                margin-bottom: 45px;
+            }
+            /* 装饰 */
+            .contact .Leaves {
+                position: absolute;
+                top: 52px;
+                left: 25%;
+                width: 80px;
+                z-index: 2;
+            }
+            .contact .tree-left {
+                position: absolute;
+                left: 0;
+                top: -35px;
+                height: 55%;
+                z-index: 1;
+                pointer-events: none;
+            }
+            .contact .tree-right {
+                position: absolute;
+                right: -35px;
+                top: 0;
+                height: 100%;
+                z-index: 1;
+                pointer-events: none;
+            }
+            .contact .Ladybug {
+                position: absolute;
+                left: -35px;
+                bottom: -25px;
+                width: 90px;
+                z-index: 3;
+            }
+            .contact .Chameleon {
+                position: absolute;
+                right: 65px;
+                bottom: -35px;
+                width: 400px;
+                z-index: 2;
+            }
+            .contact-box {
+                position: relative;
+                z-index: 2;
+            }
+            .requirements {
+                list-style: none;
+                margin-bottom: 30px;
+            }
+            .requirements li {
+                font-size: 21px;
+                line-height: 2.1;
+                padding-left: 200px;
+                position: relative;
+            }
+            .requirements li::before {
+                content: "•";   /* 使用圆点作为列表符号 */
+                position: absolute;
+                left: 175px;
+                font-weight: bold;
+            }
+            .ps {
+                font-size: 17px;
+                line-height: 1.7;
+                color: #7f8287;   
+                margin-bottom: 40px;
+            }
+            .contact-buttons {
+                display: flex;
+                justify-content: center;
+                gap: 70px;
+                flex-wrap: wrap;
+            }
+            .btn {
+                display: inline-block;
+                background-color: #147014; 
+                text-decoration: none;
+                font-size: 15px;
+                padding:7px 25px;
+                border: none;
+                border-radius: 999px;
+                cursor: pointer;
+                transition: background-color 0.25s ease, transform 0.25s ease;
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+            }
+            .btn:hover {
+                background-color: #305730;   /* 悬停更深绿 */
+                transform: translateY(-3px);/* 悬停上浮 */
+            }
+
+            /*Q&A板块*/
+            .qa {
+                position: relative;
+                width: 60%;
+                max-width: 1200px;
+                margin: 70px auto 90px;
+                background-image: url("images/background_QA.png");
+                background-repeat: no-repeat;
+                background-size: 100% 100%; 
+                border: 6px solid #5B8DEF;    
+                border-radius: 45px;
+                padding: 70px 70px 80px;
+            }
+            .qa .section-title {
+                position: relative;
+                z-index: 2;
+                font-size: 52px;
+                color: black;
+                margin-bottom: 45px;
+                text-align: center;
+            }
+            .qa-cards {
+                position: relative;
+                z-index: 2;
+            }
+            .qa-card {
+                margin-bottom: 18px;
+
+            }
+            .qa-card .q {
+                font-size: 24px;
+                font-weight: 600;
+                text-align: center;
+                padding: 10px 18px;
+                cursor: pointer;
+                user-select: none;
+                transition: transform 0.2s ease ;
+            }
+            .qa-card .a {
+                display: none;
+                font-size: 18px;
+                line-height: 1.8;
+                color: #ffffff;
+                background-color: rgba(117, 161, 214, 0.764);
+                padding: 20px 24px;
+                margin-top: 8px;
+                border-radius: 16px;
+                transition: background-color 0.2s ease;
+            }
+            .qa-card .q:hover {
+                color: #a8b5cf;
+                transform: translateY(-2px);
+            }
+            .qa-card.open .a {
+                display: block;
+            }
+            
+
+            /*返回顶部按钮*/
+            .back-to-top {
+                position: fixed;
+                right: 30px;
+                bottom: 30px;
+                width: 56px;
+                height: 56px;
+                background-color: #ffffff;
+                border: 3px solid #000000;
+                border-radius: 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 26px;
+                text-decoration: none;
+                z-index: 99;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+                transition: transform 0.2s ease;
+            }
+            .back-to-top:hover {
+                transform: translateY(-4px);
+            }
+        </style>
+    </head>
+    <body>
+        <!--导航栏（固定在顶部，点击即跳转）-->
+        <nav class="navigate">
+            <ul class="nav-list">
+                <li class="nav-in">
+                    <a href="#introduction">Introduction ▾</a>
+                    <div class="qr-pop">
+                        <img src="images/qrcode_1699620268564.jpg" alt="2023级Geek招新群二维码">
+                        <p>扫码加入 Geek 招新群</p>
+                    </div>
+                </li>
+                <li><a href="#about">About Us 👤</a></li>
+                <li><a href="https://campus.new-thread.com/" target="_blank" rel="noopener">NewThread 🏠</a></li>
+                <li><a href="#contact">Contact Us 📞</a></li>
+                <li><a href="#qa">Q&A 💬</a></li>
+                </ul>
+        </nav>
+        <!--首页板块-->    
+        <section  id="home" class="hero">
+            <img src="images/background_Homepage.png" alt="" class="hero-bg">
+            <img src="images/decoration_Geek.png" alt="GEEK" class="geek-logo">
+        </section>
+        <!--introduction板块-->
+        <section id="introduction" class="introduction">
+            <h2 class="section-title">Introduction</h2>
+            <img src="images/decoration_Transition.png" alt="" class="Transition">
+            <!--1程序猿卡片（字左图右）-->
+            <div class="intro-card">
+                <div class="card-text">
+                    <h3>开发程序猿</h3>
+                    <p class="card-quote mo">“Stay Hungry, Stay Foolish”</p>
+                    <p><strong>前端：</strong>前端开发是创建Web或app视觉界面呈现给用户的过程，通过HTML、CSS及JavaScript以及衍生出来的各种技术、框架、解决方案，
+                        实现互联网产品的用户界面交互。</p>
+                    <p><strong>后端：</strong>通常也称服务器端开发，不对用户显示，负责处理前端的请求，进行逻辑处理和数据交互。
+                       <strong>客户端：</strong>移动应用开发是为了小型、无线计算设备编写软件的流程和程序的集合，例如智能手机或平板电脑。
+                    </p>
+                </div>
+                <div class="card-img">
+                    <img src="images/Geek_Programmer.png" alt="开发程序猿">
+                </div>
+            </div>
+            <!--2产品经理卡片（图左字右）-->  
+            <div class="intro-card">
+                <div class="card-img">
+                    <img src="images/Geek_PM.png" alt="产品经理插画">
+                </div>
+                <div class="card-text">
+                    <h3>产品经理</h3>
+                    <p class="card-quote pm">“好的软件的特征是，明明没用过，但总觉得用过似的。”</p>
+                    <p>PM是针对某一项或是某一类的产品进行规划和管理的人员。PM需要拥有缜密的产品逻辑思维，研究用户心理，负责产品的整个生命周期。
+                        PM参与产品的UI和交互设计，为设计和开发确定产品原型，能够将产品变得有个性，操作变得舒适简单、自由。
+                        PM需要一定的文档能力和沟通能力，能够在团队合作的过程中跟各个角色进行有效沟通。
+                    </p>
+                </div>
+            </div>
+            <!--3游戏开发卡片（字左图右）-->
+            <div class="intro-card">
+                <div class="card-text">
+                    <h3>游戏开发</h3>
+                    <p class="card-quote game">“TECH OTAKUS SAVE THE WORLD”</p>
+                    <p>对游戏开发的热爱和追求，使我们相聚于此。涉及计算机图形学的学习，我们使用物理模拟引擎Unity开发我们所追求的世界，
+                        一个故事，一个角色，在我们的世界里改变现实，创造新的可能，我们参与，我们改变，我们创造……</p>
+                </div>
+                <div class="card-img">
+                    <img src="images/Geek_Game.png" alt="游戏开发插画">
+                </div>
+            </div>
+            <!--4安全卡片（图左字右）-->
+            <div class="intro-card">
+                <div class="card-img">
+                    <img src="images/Geek_security.png" alt="安全方向插画">
+                </div>
+                <div class="card-text">
+                    <h3>安全</h3>
+                    <p class="card-quote se">“路漫漫其修远兮，非大毅力者不能”</p>
+                    <p>我们主要学习Web安全和二进制安全。在Web安全中我们将学习和实践Web漏洞挖掘技术，也将探索和讨论Web安全实践的方法。
+                        在二进制安全中我们专注于分析和防御与计算机程序、系统相关的威胁，同时实践漏洞分析和修补。耐心和钻研缺一不可。</p>
+                </div>
+            </div>
+        </section>
+        <!--about Us板块-->    
+        <section id="about" class="about">
+            <h2 class="section-title">About Us</h2>
+            <!--装饰图案-->
+            <img src="images/decoration_Butterfly.png" alt="" class="butterfly">
+            <img src="images/decoration_Decoration.png" alt="" class="d1">
+            <img src="images/decoration_Decoration.png" alt="" class="d2">
+            <img src="images/decoration_Decoration.png" alt="" class="d3">
+            <img src="images/decoration_Decoration.png" alt="" class="d4">
+
+            <!--总卡片-->
+            <div class="about-cards">
+                <!--左：每周技术例会-->
+                <div class="about-card">
+                    <img src="images/about_Speech.png" alt="技术例会插画">
+                    <p>每周一次的技术例会，大家一起分享自己的学习成果，交流技术心得。</p>
+                </div>
+                <!--中：多元化-->
+                <div class="about-card">
+                    <img src="images/about_Diversity.png" alt="多元化插画">
+                    <p>这里有前端、后端、安全、AI、产品设计、游戏等多个方向，总有一个适合你。</p>
+                </div>
+                <!--右：30+小时-->
+                <div class="about-card">
+                    <img src="images/about_Time.png" alt="实验室时间插画">
+                    <p>每周至少30小时的实验室时间，和志同道合的伙伴一起钻研技术。</p>
+                </div>
+            </div>
+        </section>
+        <!--contact Us板块-->
+        <section id="contact" class="contact">
+            <h2 class="section-title">Contact Us</h2>
+            <!--装饰图案-->
+            <img src="images/decoration_TreeWithSometing.png" alt="" class="tree-left">
+            <img src="images/decoration_Tree.png" alt="" class="tree-right">
+            <img src="images/decoration_Ladybug.png" alt="" class="Ladybug">
+            <img src="images/decoration_Chameleon.png" alt="" class="Chameleon">
+            <img src="images/decoration_Leaves.png" alt="" class="Leaves">
+
+            <div class="contact-box">
+                <ul class="requirements">
+                    <li>热爱计算机，具有geek精神，喜欢DIY，动手能力较强</li>
+                    <li>有编程/算法/硬件基础为佳(有作品可附上)</li>
+                    <li>有足够的空余时间，热爱思考，对事物有自己的见解</li>
+                </ul>
+                <p class="ps">
+                    ps:非新思路统招只有通过发送邮件自我介绍后，收到邮件回执后才会被允许进群,在读学生,都可邮件到newthread_geek@outlook.com报名加入.
+                    (信中需备注个人基本信息以及意向方向,此招新活动为长期招新)</p>
+                <div class="contact-buttons">
+                    <a class="btn" href="images/qrcode_1699620268564.jpg" target="_blank">QQ-Group</a>
+                    <button type="button" class="btn" id="copyEmailBtn">E-mail</button>
+                    <a class="btn" href="https://www.bilibili.com/video/BV1j4411W7F7/?spm_id_from=333.337.search-card.all.click&vd_source=55d46a5685dc926e8a5bbfd7be08a1c3" 
+                    target="_blank">Github</a>
+                </div>
+            </div>
+        </section>
+        <!--Q&A板块-->
+        <section id="qa" class="qa">
+            <h2 class="section-title">More Questions</h2>
+            <!--七个问题-->
+            <div class="qa-cards">
+                <div class="qa-card">
+                    <h3 class="q">1.什么是Geek(极客)？Geek精神又是什么？</h3>
+                    <p class="a">拥有好奇之心，改变之力，爱钻研，能折腾。</p>
+                </div>
+                <div class="qa-card">
+                    <h3 class="q">2.招新是安排在什么时间？</h3>
+                    <p class="a">按照惯例，正式招新时间是在9月下旬~10月上旬，不过今年会有一些改动，笔试地点一般在9号教学楼。 
+                        如果想要了解我们，可以加入我们的QQ群，招新具体的安排/变动会在招新群通知。</p>
+                </div>
+                <div class="qa-card">
+                    <h3 class="q">3.我们有考核吗？考核流程是怎样的呀？</h3>
+                    <p class="a">嗯...我们一共有一轮笔试和两轮面试。权衡技术、经验和学习能力，第一轮是一些视野性的题目，淘汰率并不高。
+                        第二轮单独面试，根据你的笔试提出技术相关的问题、兴趣爱好、个人看法。最后一轮群面，首先问及时间分配上的问题，其次也会向你提出各种奇怪的问题。
+                        这一轮中许多题目其实并不难，也无标准答案，重在考察同学们在压力下的逻辑思维。全部通过成为预备成员啦。</p>
+                </div>
+                <div class="qa-card">
+                    <h3 class="q">4.考核是怎样的形式？</h3>
+                    <p class="a">在考核期间每人会拥有一位'长者'带你入门，学习技术与知识，交流经验与想法。完成每周的新人任务后再进行一次考核筛选后就可以成为Geek组正式成员啦！
+                        在考核期必须满足每周30个小时在实验室哦,所以考核期也不可以懈怠哦！</p>
+                </div>
+                <div class="qa-card">
+                    <h3 class="q">5.进入Geek组之后都有什么福利呢？</h3>
+                    <p class="a">一对一的新人指引，每一个成员都有会一个mentor, 带你初入门槛，与你一同成长，组内管理较宽松,在尊重其他人的前提下可以尽情发挥自己的个性。
+                    打破平淡，与同样疯狂的人把疯狂的idea实现，磨砺耐性、培养思维、成就梦想。Lab设备/网络资源充足，闲暇之余也有组织活动。更有许多的故事等你来听~</p>
+                </div>
+                <div class="qa-card">
+                    <h3 class="q">6.进入团队会影响我的日常学习吗？</h3>
+                    <p class="a">你要知道大学是一个可以自由安排自己学习生活的地方。如果你想在上课之余充实自己、激励自己，最好的方法就是和比自己更优秀的人在一起。
+                        团队不缺优秀的人，而我们也期待同样优秀的你，让我们一起前进！小组里也有不少保研, 考研的前辈们,
+                    大部分都能找到一个平衡点, 而且团队的经历对你日后读研, 工作都大有裨益。</p>
+                </div>
+                <div class="qa-card">
+                    <h3 class="q">7.老师以及学长学姐们的期望是什么?</h3>
+                    <p class="a">我们希望你有很强的自学能力，同时关注新事物、新技术，喜欢挑战，逻辑性强，善于和各种文化的人合作.
+                        “每个人都可以做自己想做的事情，每个人的方向不一样。 如果你想做产品或有不错的 idea，那么就可以找志同道合的人一起合作。”</p>
+                </div>
+            </div>
+        </section>
+        <a href="#home" class="back-to-top">🚀</a>
+    </body>
+
+    <!--JS交互-->
+    <script>
+        var emailBtn = document.getElementById('copyEmailBtn');
+
+        emailBtn.addEventListener('click', function () {
+            // 把邮箱写进剪贴板
+            navigator.clipboard.writeText('newthread_geek@outlook.com').then(function () {
+                // 复制成功后弹窗
+                alert('Geek的邮箱已经复制到剪贴板了！♡(˃͈ દ ˂͈ ༶ )');
+            });
+        });
+        //问题打开
+        var questions = document.querySelectorAll('.qa-card .q');
+
+        questions.forEach(function (q) {
+            q.addEventListener('click', function () {
+                var card = q.parentElement;
+                // 切换 open 类：有就拿掉（收起），没有就加上（展开）
+                card.classList.toggle('open');
+            });
+        });
+    </script>
+</html>        
