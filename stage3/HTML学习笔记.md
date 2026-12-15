@@ -71,10 +71,49 @@ HTML是超文本标记语言，通过一系列标签来标明哪些是文本标�
 
      （可用span为其做标记，如：用户名带着输入框，或用label  <u>input专属</u>）
 
+## 新学的内容
 
+1. 语义化标签（stage4 实际用到）
+除了 `<div> `这种"万能盒子"，还有一些块级的带含义的结构标签
+  - `<nav>`：导航栏，里面通常放`<ul>`无序列表）`<li>`（列表）`<a>`（一组链接）
+  - `<section>`：页面里的一个"板块/章节"，一般带一个 id 和一个标题 <h2>
+  - `<header>` ：页头 
+  - `<article>`：一篇独立完整的内容（比如一张介绍卡片）。
 
+2. 锚点跳转（页内导航）
+导航栏需要点击后要跳到同一个页面的对应板块，可以给目标板块加 `id`，并将跳转链接的 `href` 写成 #id名
+
+*id 在同一个页面里必须唯一，一个 id 只能给一个元素*
+
+3. 超链接的打开方式与安全属性
+  <a> 的 target 属性决定在哪打开：
+  - `target="_self"`（默认）：当前标签页打开；
+  - `target="_blank"`：新开一个标签页打开，适合跳转到外部网
+
+4. 按钮 <button> 与表单控件
+  - type="button"：普通按钮，点击后由 JS 决定做什么
+  - 和 <a class="btn"> 可以共用同一套 CSS
+
+5. 文本格式化与特殊字符转义
+  - <strong>：表示重要/强调的文字，默认加粗
+  - <em>：斜体强调
+
+6. 图片的`alt`与装饰图
+alt：图片加载失败时显示的替代文字
+  - 内容图片（比如插画、logo）要写清楚的`alt`
+  - 纯装饰性图片可写`alt=""`（空字符串）
+
+7. 对列表的补充
+  - 默认的小圆点可以用 CSS 去掉`（list-style: none）`
+  - `::before` 伪元素自己画圆点，这样圆点的位置和颜色更好控制
+
+8. 注释的三种写法（对应三种语言）
+  - HTML 注释：`<!-- 注释内容 -->`
+  - CSS 注释：`/* 注释内容 */`
+  - JavaScript 注释：单行 `// `注释内容，多行` /* 注释内容 */`。
+  
 ## 参考资料
 
 1. [前端入门教程](https://www.bilibili.com/video/BV1BT4y1W7Aw/?spm_id_from=333.1391.0.0&p=3&vd_source=55d46a5685dc926e8a5bbfd7be08a1c3)
 2. [菜鸟的HTML教程](https://www.runoob.com/html/html-images.html)
-3. 
+3. [MDN：`<a>` 元素与 rel="noopener"](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/a)

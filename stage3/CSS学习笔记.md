@@ -53,7 +53,70 @@ CSS，层叠样式表，用以美化页面
 
 1. *{margin:0;padding:0}可以清除网页留白
 
+2. 定位 position：决定元素在页面里怎么摆放
 
+   - `static`（默认）：正常文档流，按书写顺序排列，`top/left` 等不生效
+   - `relative`（相对定位）：元素还在原来的位置，区别在于可用 `top/left/right/bottom` 相对自己原来的位置偏移，**可做参照物**让内部的绝对定位元素以它为基准
+   - `absolute`（绝对定位）：脱离文档流，相对最近的一个 `position: relative/absolute/fixed` 的祖先元素定位；如果祖先都没定位，就相对整个页面
+   - `fixed`（固定定位）：相对浏览器窗口定位，页面滚动时它不动（导航栏、回到顶部按钮、固定按钮）
+   - 定位属性：`top`（上）、`bottom`（下）、`left`（左）、`right`（右），可以用像素或百分比
+   - 用 `z-index` 控制什么元素在上方，数值越大越靠上
+      > `z-index` 只对设置了 position（非 static）的元素生效。
+
+3. Flex 弹性布局
+给父元素写 `display: flex`，它的直接子元素就变成"弹性项目"，可以方便地控制排列方向、对齐和分配剩余空间
+   1. 容器属性（写在父元素上）
+      - `flex-direction`：主轴方向， `row`从左到右 `column` 从上到下
+      - `justify-content`：主轴方向的对齐方式
+      - `flex-start` 从头排；`center` 居中；`space-between` 两端对齐、中间间距相等；
+      - `space-around` 每个项目两侧间距相等
+      - `align-items`：交叉轴方向的对齐，`center` 表示垂直居中
+      - `gap`：项目之间的间距
+      - `flex-wrap: wrap`：一行放不下时允许换行
+   2. 项目属性（写在子元素上）
+      - `flex: 1`：让这个项目平分剩余空间
+      - `flex: 0 0 34%`：不放大、不缩小、基础宽度固定比例
+
+4. 变形 transform 与过渡 transition
+   1. 变形
+   - `translateX(-50%)`：沿 X 轴移动自身宽度的一半（可配合 `left:50%` 做水平居中）
+   - `scale(1.08)`：放大到 1.08 倍 `scaleX(-1)` 水平翻转 `scaleY(-1)` 垂直翻转
+   - `rotate(180deg)`：旋转 180 度
+   - 多个变形可以叠加写在一起（ `transform: translateX(-50%) scale(1.08)`）
+   2. 过渡
+
+5. 伪元素 ::before 与内容生成
+`::before` 会在元素内容的最前面插入一个"伪元素"，可以用 `content` 给它加内容，可做小图标、小圆点、小三角
+
+6. 背景图 background
+   - `background-image: url("images/xxx.png")`：设置背景图片
+   - `background-repeat: no-repeat`：不重复平铺
+   - `background-size: 100% 100%`：宽高都拉伸到和容器一样大
+   - `background-position`：背景图位置
+
+7. 颜色与透明度
+   - 十六进制颜色（VS Code的好处是可以自定义图像化拖动来定制颜色）
+   - `rgba(红,绿,蓝,透明度)`：最后一个值 0~1表示透明度
+
+8. 其他小属性
+   - `border-radius: 36px`：圆角，值越大越圆
+   - `box-shadow: 0 6px 25px rgba(0,0,0,0.1)`：盒子阴影`(X偏移、Y偏移、模糊半径、颜色)`
+   - `cursor: pointer`：鼠标移上去变成小手
+   - `user-select: none`：禁止用户选中文字，连点时不会把文字选中变蓝；
+   - `pointer-events: none`：让装饰图不响应鼠标事件
+   - `overflow: hidden`：超出盒子边界的内容裁掉不显示
+   - `display: none / block`：控制元素显示隐藏
+   - `!important`：强制提高优先级，用来压过冲突的规则（减少使用）
+
+9. 选择器补充
+   - 后代选择器：如`.nav-list a` 选中 `.nav-list` 里面所有的 `<a>`；
+   - 类选择器叠加：如`.qa-card.open .a` 表示"同时有 `qa-card` 和 `open` 两个类的元素里面的 `.a`"，用来写展开状态；
+   - 属性选择器：如`a[target="_blank"]` 选中所有带 `target="_blank"` 属性的链接
+   - 伪类 `:hover`：鼠标悬停状态，可做交互反馈
+
+10. 层叠与优先级
+      行内样式 `style=""` >ID 选择器 `#id` >类选择器 `.class`、属性选择器、伪类>标签选择器
+   > 优先级相同时，后写的覆盖先写的
 
 ## 参考教程
 
