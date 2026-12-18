@@ -3,52 +3,282 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>欢迎回家！</title>
+    <title>火星乐园 · 欢迎回家！</title>
     <style>
-        *{margin:0;padding:0;}
-        :root{
-            --ink:rgb(165, 136, 136);
-            --cream:rgb(120, 36, 36);
-            --red:red;
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
         }
         body{
-            background:var(--ink);
-            color:var(--cream);
-            font-family: "Microsoft YaHei";
-            line-height: 1.7;
+            font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+            background:#faf3f1;   /* 近黑底 */
+            color:#ad5145;        /* 米白字 */
+            line-height:1.7;
         }
+        img{
+            max-width:100%;
+            display:block;
+        }
+
+        /*首屏*/
         .hero{
-            position: relative;
-            min-height: 90vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            padding: 40px 0 5%;
-            background-image: url("hero.jpg");
-            background-size: cover;
-            background-position: center;
+            position:relative;
+            width:100%;
         }
-        .hero h1{
-            font-size: clamp(2.5rem,9vw,6rem);
+        .hero-bg{
+            width:100%;height:72vh;
+            object-fit:cover;   /* 图按比例填满，多余的裁掉 */
         }
-        .meta{
-            font-size:clamp(1rem,2vw,3rem);
+        .hero-text{
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);  /* 居中 */
+            text-align:center;
+            background:rgba(226, 166, 166, 0.35);  
+            padding:26px 36px;
+            border-radius:20px;
+            transition:transform .3s ease;
+        }
+        .hero-text:hover{
+            transform:translate(-50%,-50%) scale(1.06);
+        }
+        .hero-text h1{
+            font-size:3rem;
+            margin-bottom:14px;
+            text-shadow:0 2px 12px rgb(0, 0, 0,0.9);
+        }
+        .hero-text .welcome{
+            font-size:1.3rem;
+            color:#000000;
+            letter-spacing:.15em;
+        }
+
+        /*介绍卡片*/
+        .section{
+            width:100%;
+            padding:50px 6%;
+        }
+        .section-title{
+            text-align:center;
+            font-size:2rem;
+            margin-bottom:18px;
+            line-height:1.35;
+        }
+        .section-sub{
+            text-align:center;
+            color:#b9a99f;
+            font-size:.95rem;
+            max-width:46em;
+            margin:0 auto 40px;
+        }
+       .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+            gap:16px;
+            max-width:1180px;
+            margin:0 auto;
+        }
+        .card{
+            border:1px solid rgba(246,236,228,.14);
+            border-radius:16px;
+            background:rgba(226, 166, 166, 0.35);
+            padding:22px;
+            transition:transform .25s, border-color .25s;
+            transition:transform .25s, border-color .25s, box-shadow .25s;
+        }
+        .card:hover{
+            background-color: #c5756ab8;
+            transform:translateY(-3px);
+            box-shadow:0 12px 28px rgba(0,0,0,.18);
+
+        }
+        .card h3{
+            font-size:1.25rem;
+            margin-bottom:10px;
+        }
+        .card p,.card li{
+            font-size:.95rem;
+            color:#000000;
+        }
+        .card ul{
+            list-style:none;
+        }
+        .card li{
+            padding-left:14px;
+            position:relative;
+            margin-top:4px;
+        }
+        .card li::before{
+            content:"·";
+            position:absolute;
+            left:2px;
+            color:#e8402e;
+        }
+        .stats{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+            gap:1px;
+            background:rgba(246,236,228,.14);
+            border:1px solid rgba(246,236,228,.14);
+            border-radius:16px;
+            max-width:1180px;
+            margin:40px auto 0;
+            overflow:hidden;
+        }
+        .stat{
+            background-color: #c5756ab8;
+            padding:26px 16px;
+            text-align:center;
+        }
+        .stat b{
+            display:block;
+            font-size:1.8rem;
+            color:#ff5b45;
+        }
+        .stat span{
+            color:#000000;
+            margin-top:8px;
+            display:block;
+        }
+
+        /*纪念场次*/
+        .duo{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:18px;
+            max-width:1180px;
+            margin:0 auto;
+        }
+        .duo-card{
+            border:1px solid rgba(246,236,228,.14);
+            border-radius:18px;
+            background:rgba(226,166,166,.25);
+            overflow:hidden;
+            transition:transform .25s, border-color .25s;
+            transition:transform .25s, border-color .25s, box-shadow .25s;
+        }
+        .duo-card:hover{
+            border-color:rgba(232,64,46,.45);
+            transform:translateY(-3px);
+            box-shadow:0 14px 15px rgba(0,0,0,.22);
+        }
+        .duo-img{
+            height:240px;
+            background:linear-gradient(135deg,#2a1410,#120c0a);
+        }
+        .duo-img img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+        .duo-body{
+            padding:24px;
+        }
+        .duo-body .tag{
+            color:#ad5145;
+            font-size:.78rem;
+            letter-spacing:.15em;
+        }
+        .duo-body h3{
+            font-size:1.4rem;
+            margin:8px 0 12px;
+        }
+        .duo-body p{
+            font-size:.9rem;
+            color:#000000;
+        }
+
+        /*页脚*/
+        .outro{
+            text-align:center;
+            padding:70px 6% 50px;
+        }
+        .outro blockquote{
+            font-size:1.4rem;
+            line-height:1.8;
+            margin-bottom:24px;
+        }
+        .em{
+            font-size:1.3rem;
+            color:#e8402e;
         }
     </style>
 </head>
 <body>
     <header class="hero">
-        <p class="eyebrow">2026华晨宇火星演唱会</p>
-        <h1>火星乐园2.0<br>
-            欢迎回家！</h1>
-        <div class="meta">
-            <span>南京汤山音乐谷</span><br>
-            <span>9.25 —— 11.25</span><br>
-            <span>十三场</span>
+        <img src="hero.jpg" alt="火星乐园背景" class="hero-bg">
+        <div class="hero-text">
+            <h1>火星乐园 2.0</h1>
+            <p class="welcome">欢迎回家！</p>
         </div>
     </header>
-    //我还想写几个板块
-         
+    <!--介绍卡片-->
+    <section class="section" id="act1">
+        <h2 class="section-title">52 天，13 场<br>把一座乐园搬进了汤山音乐谷</h2>
+        <p class="section-sub">从 9 月 25 日首场到 11 月 15 日收官，
+            火星乐园 2.0 在南京汤山音乐谷连开 13 场<br>从中秋到国庆再到深秋</p>
+        <div class="cards">
+            <div class="card">
+                <h3>场次排期</h3>
+                <ul>
+                    <li>第一阶段 7 场：9.25 / 26 / 27，10.2 / 3 / 5 / 6</li>
+                    <li>第二阶段 6 场：10.24 / 25，11.7 / 8 / 14 / 15</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>一票通享</h3>
+                <p>下午场＋晚上场双场演出，全员站票蹦迪，一张票在乐园里待上一整天</p>
+            </div>
+            <div class="card">
+                <h3>双生歌单</h3>
+                <p>黑白两套曲目各自成立，一套治愈向阳、一套暗黑摇滚</p>
+            </div>
+            <div class="card">
+                <h3>舞台硬件</h3>
+                <p>9 根可 360° 旋转的巨型棱柱、27 面 LED 屏，灯光与音响同步进阶，
+                    舞台中央还有设置水幕</p>
+            </div>
+        </div>
+        <div class="stats">
+            <div class="stat"><b>13</b><span>南京连开场次</span></div>
+            <div class="stat"><b>117万</b><span>汤山片区游客人次</span></div>
+            <div class="stat"><b>78%</b><span>购两场及以上观众占比</span></div>
+            <div class="stat"><b>24亿</b><span>拉动全域消费大约</span></div>
+        </div>
+        </section>
+    <!--纪念场次-->
+    <section class="section" id="act2">
+        <h2 class="section-title">第 99 场与第 100 场<br>十二年，走到这里</h2>
+        <p class="section-sub">按个人演唱会总场次计算：从 2014 年 9 月 6 日北京第一场算起，到南京最后一夜刚好十二年</p>
+        <div class="duo">
+            <article class="duo-card">
+                <div class="duo-img">
+                    <img src="huahuo99.jpg" alt="第 99 场现场" onerror="this.remove()">
+                </div>
+                <div class="duo-body">
+                    <p class="tag">11.14 · 第 99 场</p>
+                    <h3>九十九场，感动满满</h3>
+                    <p>百场的前一夜，千架无人机升空，先在夜空勾勒中国地图，再一座一座点亮十二年来走过的 24 个城市。九十九场光阴，留下无数值得回味的片段，往后还有无数个四季，我们一起唱到永久。</p>
+                </div>
+            </article>
+    
+            <article class="duo-card">
+                <div class="duo-img">
+                    <img src="100wurenji.jpg" alt="第 100 场无人机" onerror="this.remove()">
+                </div>
+                <div class="duo-body">
+                    <p class="tag">11.15 · 第 100 场</p>
+                    <h3>十二年，第一百场</h3>
+                    <p>星海翻涌，天空中徐徐点亮的，是跨越12年同行的印记。载满祝福的孔明灯乘着《向阳而生》的温暖旋律缓缓升起，照亮金陵夜空。不论相伴多久，我们在此刻团圆。</p>
+                </div>
+            </article>
+        </div>
+    </section>
+    <footer class="outro">
+        <blockquote>从北京五棵松，<br>到汤山音乐谷的一百场</blockquote>
+        <div class="em">宇宙走向熵增，我们走向永恒</div>
+    </footer>
 </body>
 </html>
